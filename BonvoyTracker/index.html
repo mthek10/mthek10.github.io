@@ -232,11 +232,25 @@
     <button data-tab="points">Points</button>
   </nav>
 
-  <p class="sub">Nights updated October 28, 2026 · 74 posted nights, including Miami. Last verified October 25: $12,903 qualifying spend · 152,631 points. Miami spend and points remain unconfirmed.</p>
+  <p class="sub">Updated November 30, 2026 · Titanium Elite. Latest account snapshot, November 29: <b>83 posted nights · $19,343 qualifying spend · 215,623 points</b>. Reservations reconciled through November 30.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
-    <div class="card"><h2>Past stays</h2><p class="sub">28 posted stay nights + 40 credit-card nights + 6 promotional / choice nights = 74 posted nights. Miami’s October 22–23 night is now posted.</p><div id="past-stays"></div></div>
+    <div class="card"><h2>Past stays</h2><p class="sub">83 nights is the authoritative account total. Recent stay allocations reconcile to that total; the single Mandapa night is inferred from the November 28–29 account change. The other two Mandapa nights remain pending.</p><div id="past-stays"></div></div>
+
+    <div class="card">
+      <h2>Thailand &amp; Bali · completed November 30</h2>
+      <p class="sub">Upgrades from our trip updates. Values below are earlier research estimates of room premiums, not cash refunds or qualifying spend.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Stay</th><th>Booked → received</th><th class="n">Nights</th><th class="n">Est. premium</th></tr></thead><tbody>
+        <tr><td>Phulay Bay</td><td>Reserve Pavilion → Reserve Villa Sea View with pool</td><td class="n">2</td><td class="n">$3,282.80</td></tr>
+        <tr><td>Ritz-Carlton Bangkok</td><td>Deluxe King Balcony → Marigold Suite (final two nights); balcony room first night</td><td class="n">2</td><td class="n">$2,964.98</td></tr>
+        <tr><td>Mandapa</td><td>Ubud View Pool Villa → Riverfront Pool Villa, about 430 m²</td><td class="n">3</td><td class="n">$1,002.00</td></tr>
+        <tr class="pl-total"><td colspan="3">Estimated upgrade value</td><td class="n">$7,249.78</td></tr>
+      </tbody></table></div>
+      <p class="sub" style="margin:14px 0 0">The three recorded premiums total $7,249.78. The earlier overall estimate of $7,267.34 has an unallocated $17.56 difference. Mandapa's $1,002 is a view premium for a villa of the same size.</p>
+      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa: 22,172 posted points already included in the 215,623 balance; breakfast for two and two $100 booking credits recorded. Checkout folio: IDR 30,568,624 paid, after IDR 3,281,000 in stay credits; includes spa, dining, airport transfers, photography and a spa tip. This replaces the old $1,500 incidental estimate as the cash-spend record. Its final qualifying portion is unconfirmed. Phulay Bay's $100 credit remains unverified.</p>
+      <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
+    </div>
 
     <div class="card">
       <div class="head-row">
@@ -277,7 +291,7 @@
       <div class="lp-row"><span>Qualifying Spend</span><span class="r" id="amb-s-lab"></span></div>
       <div class="lp"><div class="f" id="amb-s-f" style="background:var(--green)"></div><div class="p" id="amb-s-p"></div></div>
       <div class="qual-ctl"><span>Qualifying spend to date (actual)</span><span>$<input id="amb-qual" type="number" min="0" step="100"></span></div>
-      <p class="sub">Booked spend uses room cost before Amex / Chase points redemptions, plus $1,500 per Reserve stay. Taxes and fees are excluded where itemized; otherwise booking totals are used. These estimates may exceed Ambassador-qualifying spend. Past ledger spend fields remain estimates; the actual total above comes from Marriott.</p>
+      <p class="sub">Projected spend uses the confirmed pre-tax room rates of selected December bookings. It assumes you personally stay and pay; Sandbourne includes three rooms with matching dates but only three elite nights. Mandapa's remaining prepaid room rate and checkout charges are excluded until eligibility and posting are reconciled. The old $1,500-per-Reserve estimate is no longer added. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
       <div id="amb-breakdown"></div>
       <div id="amb-verdict"></div>
     </div>
@@ -289,7 +303,7 @@
       <div class="stat gold">
         <div class="l">Total Points</div>
         <div class="v"><input id="pts-balance" class="bal-input" type="number" min="0" step="1000" placeholder="0"></div>
-        <div class="s">October 25 account snapshot — editable</div>
+        <div class="s">November 29 snapshot; also shown in November 30 confirmation — editable</div>
       </div>
       <div class="stat green">
         <div class="l">Posted stay points</div>
@@ -379,7 +393,8 @@ function loadSecured(){
   return sec;
 }
 function saveSecured(){ localStorage.setItem('bonvoy_secured_v1', JSON.stringify(SECURED)); }
-const securedNights = ()=>SECURED.reduce((s,e)=>s+Number(e.nights||0),0);
+let POSTED_NIGHTS = Number(localStorage.getItem('bonvoy_posted_nights_v1')) || null;
+const securedNights = ()=>POSTED_NIGHTS ?? SECURED.reduce((s,e)=>s+Number(e.nights||0),0);
 const securedSpend  = ()=>SECURED.reduce((s,e)=>s+Number(e.spend||0),0);
 // Qualifying spend to date (authoritative actual; editable on the Ambassador tab)
 let QUAL = (()=>{ const v=localStorage.getItem('bonvoy_qual_v1'); return v!==null?Number(v):12006; })();
@@ -522,9 +537,9 @@ function calc(){
   const onTrips = TRIPS.filter(t=>t.on);
   const tripNights = onTrips.reduce((s,t)=>s+Number(t.nights||0),0);
   const tripSpend  = onTrips.reduce((s,t)=>s+Number(t.spend||0),0);
-  const pendingSpend = SECURED.filter(e=>e.postingPending).reduce((s,e)=>s+Number(e.spend||0),0);
+  const pendingSpend = SECURED.filter(e=>e.projectEarnings===true&&e.postingPending).reduce((s,e)=>s+Number(e.spend||0),0);
   const baseProjected = securedNights() + tripNights;   // before the 75-night benefit
-  const bonus75 = baseProjected >= 75 ? 5 : 0;          // +5 ENC unlocked at 75 projected nights
+  const bonus75 = 0; // The unposted 75-night choice is an explicit optional trip row.
   return {
     current: securedNights(),
     baseProjected,
@@ -542,7 +557,7 @@ function render(){
   // stats
   $('#proj-stats').innerHTML = [
     {l:'Current Nights', v:c.current, s:statusFor(c.current), cls:'gold'},
-    {l:'Projected Nights', v:c.projected, s:statusFor(c.projected), cls:'gold'},
+    {l:'Projected Nights', v:c.projected, s:c.projected>=100?(c.projectedSpend>=AMB_SPEND?'Ambassador projected':'100 nights; spend still needed'):statusFor(c.projected), cls:'gold'},
     {l:'To Titanium (75)', v:Math.max(0,75-c.current), s:c.current>=75?'reached':'nights to go', cls:'blue'},
     {l:'To Ambassador (100)', v:Math.max(0,100-c.projected), s:c.projected>=100?'reached':'nights to go', cls:'', expand:true},
   ].map(x=>`<div class="stat ${x.cls} ${x.expand?'expandable':''}" ${x.expand?'data-expand="ambassador"':''}>
@@ -552,7 +567,7 @@ function render(){
 
   renderTrack(c);
   renderTrips(c);
-  $('#past-stays').innerHTML=SECURED.filter(e=>e.status==='completed').map(e=>`<div class="trip"><div class="info"><div class="nm">${e.label}</div><div class="meta">Completed · ${e.actualPoints===undefined?'Points and final spend unconfirmed':Number(e.actualPoints).toLocaleString()+' posted points'}${e.actualBonusPoints?' + '+Number(e.actualBonusPoints).toLocaleString()+' separate bonus points':''}</div></div><div class="nights"><b>${e.nights}</b><span>${e.nights===1?'night':'nights'}</span></div></div>`).join('');
+  $('#past-stays').innerHTML=SECURED.filter(e=>e.status==='completed').map(e=>`<div class="trip"><div class="info"><div class="nm">${e.label}</div><div class="meta">Completed · ${e.actualPoints===undefined?'Full stay points and final qualifying spend unconfirmed':Number(e.actualPoints).toLocaleString()+' posted points'}${e.actualBonusPoints?' · '+Number(e.actualBonusPoints).toLocaleString()+' bonus points confirmed (already in balance)':''}${e.note?' · '+e.note:''}</div></div><div class="nights"><b>${e.nights}</b><span>${e.nights===1?'night':'nights'}</span></div></div>`).join('');
   renderAmbassador(c);
   renderPoints(c);
   save(); saveSecured(); savePts();
@@ -622,7 +637,7 @@ function renderAmbassador(c){
   const onTrips=TRIPS.filter(t=>t.on);
   let bd='';
   if(c.securedSpend>0) bd+=`<div class="bd-row"><span>Qualifying spend to date</span><span>${money(c.securedSpend)}</span></div>`;
-  SECURED.filter(e=>e.postingPending).forEach(e=>{ bd+=`<div class="bd-row"><span>${e.label} · spend unconfirmed</span><span>${money(e.spend)}</span></div>`; });
+  SECURED.filter(e=>e.projectEarnings===true&&e.postingPending).forEach(e=>{ bd+=`<div class="bd-row"><span>${e.label} · spend unconfirmed</span><span>${money(e.spend)}</span></div>`; });
   onTrips.forEach(t=>{ bd+=`<div class="bd-row ${t.spend?'':'zero'}"><span>${t.name}</span><span>${money(t.spend)}</span></div>`; });
   if(!onTrips.length && c.securedSpend===0) bd=`<div class="bd-row zero"><span>No projected trips turned on</span><span>—</span></div>`;
   $('#amb-breakdown').innerHTML=`<div class="bd"><div class="bd-h">Projected qualifying spend</div>${bd}
@@ -661,7 +676,7 @@ function renderPoints(c){
     return {id:e.id, name:e.name||e.label, spend, tier, cardKey, base, elite, card, total:e.actualPoints!==undefined?e.actualPoints:base+elite+card, actual:e.actualPoints!==undefined, phase, pending:e.status==='completedpending'||e.postingPending};
   });
   const earnedRows=build(SECURED.filter(e=>e.status==='completed'&&e.actualPoints!==undefined),'earned');
-  const pendingStays=SECURED.filter(e=>e.postingPending&&e.actualPoints===undefined&&Number(e.spend)>0);
+  const pendingStays=SECURED.filter(e=>e.projectEarnings===true&&e.postingPending&&e.actualPoints===undefined&&Number(e.spend)>0);
   const projRows=build(pendingStays.concat(TRIPS.filter(t=>t.on&&Number(t.spend)>0)),'projected');
   const rows=earnedRows.concat(projRows);
   const promos=PTS.promos||[];
@@ -848,6 +863,52 @@ if(localStorage.getItem('bonvoy_mig_miami_night_20261028')!=='1'){
   TRIPS=TRIPS.filter(t=>t.id!=='miami_oct');
   save(); saveSecured();
   localStorage.setItem('bonvoy_mig_miami_night_20261028','1');
+}
+// Reconcile the authoritative account snapshot and current reservations once on
+// every existing device. Later manual edits and unrelated custom trips survive.
+if(localStorage.getItem('bonvoy_mig_reconciled_20261130')!=='1'){
+  const completed=[
+    {id:'fairfield_lax',label:'Fairfield LAX / El Segundo · Nov 18–19',nights:1,spend:0,note:'One completed night; $145.40 booking total. Pre-tax qualifying amount and individual points not verified.'},
+    {id:'b2',label:'Chiang Mai Marriott · Nov 20–22',nights:2,spend:410.92,actualBonusPoints:5000,note:'Stay completed; 5,000-point bonus confirmed November 22. Historical room-spend estimate retained only in the ledger.'},
+    {id:'b3',label:'Phulay Bay Ritz Reserve · Nov 22–24',nights:2,spend:0,card:'csr',note:'Sea-view villa upgrade recorded above. $2,317.20 prepaid booking total; final qualifying spend not separately reconciled. No extra $1,500 forecast.'},
+    {id:'b5',label:'Ritz-Carlton Bangkok · Nov 24–27',nights:3,spend:0,actualPoints:24301,note:'24,301 points shown in the November 28 account snapshot; already in current balance. Marigold Suite for final two nights.'},
+    {id:'mandapa_posted',label:'Mandapa · first night allocated from Nov 29 posting',nights:1,spend:1210,actualPoints:22172,card:'none',note:'Account change: +1 night, +$1,210, +22,172 points. Likely November 27–28 Amex booking; allocation is inferred, not an itemized Marriott activity record. Two remaining nights and final charges are pending.'}
+  ];
+  for(const fresh of completed){
+    const old=SECURED.find(e=>e.id===fresh.id);
+    const trip=TRIPS.find(e=>e.id===fresh.id);
+    const entry={...trip,...old,...fresh,status:'completed',editable:true,postingPending:false,projectEarnings:false};
+    delete entry.on;
+    if(old) Object.assign(old,entry); else SECURED.push(entry);
+  }
+  // The aggregate snapshot already includes these completed stays. Do not add
+  // their old full-trip spend, points forecasts, or elapsed planning ideas again.
+  TRIPS=TRIPS.filter(t=>!['fairfield_lax','b2','b3','b4','b5','sandiego','h2'].includes(t.id));
+  const freshTrips=[
+    {id:'mandapa_remaining',status:'completedpending',name:'Mandapa · remaining Nov 28–30 nights',nights:2,spend:0,on:true,card:'none',tier:'Titanium',note:'Two nights likely still pending after the +1-night November 29 posting. Earlier Chase prepaid room estimate: $2,615 before tax ($3,164.15 total). Checkout folio: IDR 30,568,624 net, after two booking credits. Room and incidental qualifying amounts are not yet verified; $0 additional spend/points forecast prevents double counting. Edit only after reconciling activity and folios.'},
+    {id:'charlotte_dec',status:'booked',name:'SpringHill Suites Charlotte Ballantyne · Dec 1–4',nights:3,spend:452.91,totalCost:526.51,on:true,card:'none',tier:'Titanium',note:'November 30 confirmation. Suite, 2 Queen Beds, Sofa bed; one adult. $452.91 room rate + $73.60 taxes = $526.51. Parking and breakfast included. Card earnings are excluded until the payment card is confirmed.'},
+    {id:'dance',status:'booked',name:'Marriott Boston Quincy (Mom) · Dec 10–13',nights:3,spend:582.75,totalCost:650.94,on:true,card:'none',tier:'Titanium',note:'November 12 replacement: 2 Queen room, two adults. $582.75 room rate; $650.94 including taxes. Previous reservation canceled. Projection requires you to personally stay and pay; switch off if this is only for Mom. Free cancellation through December 8, 11:59 p.m. hotel time.'},
+    {id:'santafe',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe (Fish) · Dec 24–27',nights:3,spend:1005,totalCost:1297.27,on:true,card:'none',tier:'Titanium',note:'Current booking from our recent chats: Cozy Artist Studio, 1 Queen, two adults. $1,005 room rate; $1,297.27 total with resort fee and tax. Free cancellation through December 23, 11:59 p.m. hotel time. Alternate below is kept off to count this stay once.'},
+    {id:'santafe_sep23',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe · alternate Dec 24–27 booking',nights:3,spend:871,totalCost:1142.75,on:false,card:'none',tier:'Titanium',note:'Older one-adult confirmation, $871 room rate / $1,142.75 total; no cancellation found. Alternative to the current two-adult booking; enabling one disables the other.'},
+    {id:'santafe_thek',status:'booked',name:'Sandbourne Santa Monica · Dec 27–30 · three rooms',nights:3,spend:2513.7,totalCost:3289.41,on:true,card:'none',tier:'Titanium',note:'November 12 replacement confirmation: three City View King rooms, two adults each. $837.90 room rate each ($2,513.70 combined); $3,289.41 all-in. Counts three elite nights, not nine. Spend/points assume you personally occupy one room and pay for all three with matching dates. Older rooms canceled; the October primary still has no cancellation found, so review for duplicates. Free cancellation for the new booking through December 25, 11:59 p.m. hotel time.'},
+    {id:'choice75',status:'planned',name:'75-Night Choice Benefit · optional +5 ENC',nights:5,spend:0,on:false,card:'none',note:'Selection/posting is unverified. Your earlier plan was +5 nights; switch on to model the benefit. It is excluded from the 83 posted nights and the default projection.'}
+  ];
+  for(const fresh of freshTrips){
+    const old=TRIPS.find(t=>t.id===fresh.id);
+    // Confirmed replacements intentionally supersede stale default selections.
+    if(old) Object.assign(old,fresh); else TRIPS.push({...fresh});
+  }
+  const miami=SECURED.find(e=>e.id==='miami_oct');
+  if(miami){miami.projectEarnings=false;miami.note='One elite night posted October 28. $129 pre-tax / $145.77 total paid stay replaced the refunded points booking. Individual points remain unverified; no additional earnings are forecast on top of the latest balance.';}
+  POSTED_NIGHTS=83;
+  localStorage.setItem('bonvoy_posted_nights_v1',String(POSTED_NIGHTS));
+  QUAL=19343;
+  PTS.balance=215623;
+  PTS.tier='Titanium';
+  // Confirmed Chiang Mai bonus is historical, never a future promo addition.
+  PTS.promos=(PTS.promos||[]).filter(p=>!(/chiang/i.test(p.label||'')&&Number(p.pts)===5000));
+  save();saveSecured();saveQual();savePts();
+  localStorage.setItem('bonvoy_mig_reconciled_20261130','1');
 }
 save(); saveSecured();
 render();
