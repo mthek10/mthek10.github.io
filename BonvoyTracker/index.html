@@ -910,6 +910,13 @@ if(localStorage.getItem('bonvoy_mig_reconciled_20261130')!=='1'){
   save();saveSecured();saveQual();savePts();
   localStorage.setItem('bonvoy_mig_reconciled_20261130','1');
 }
+// User requested Sandbourne be excluded from the projection for now.
+if(localStorage.getItem('bonvoy_mig_exclude_sandbourne_20261130')!=='1'){
+  const sandbourne=TRIPS.find(t=>t.id==='santafe_thek');
+  if(sandbourne) sandbourne.on=false;
+  save();
+  localStorage.setItem('bonvoy_mig_exclude_sandbourne_20261130','1');
+}
 save(); saveSecured();
 render();
 </script>
