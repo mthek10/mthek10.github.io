@@ -232,11 +232,11 @@
     <button data-tab="points">Points</button>
   </nav>
 
-  <p class="sub">Updated November 30, 2026 · Titanium Elite. Latest account snapshot, November 29: <b>83 posted nights · $19,343 qualifying spend · 215,623 points</b>. Reservations reconciled through November 30.</p>
+  <p class="sub">Updated December 1, 2026 · Titanium Elite. Latest account screenshot: <b>85 posted nights · $22,501 qualifying spend · 270,878 points</b>. Sandbourne remains excluded from the projection.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
-    <div class="card"><h2>Past stays</h2><p class="sub">83 nights is the authoritative account total. Recent stay allocations reconcile to that total; the single Mandapa night is inferred from the November 28–29 account change. The other two Mandapa nights remain pending.</p><div id="past-stays"></div></div>
+    <div class="card"><h2>Past stays</h2><p class="sub">85 nights is the authoritative account total. The latest screenshot adds two nights and shows 55,255 points earned from Mandapa. Those nights are now in history and are no longer projected again.</p><div id="past-stays"></div></div>
 
     <div class="card">
       <h2>Thailand &amp; Bali · completed November 30</h2>
@@ -248,7 +248,7 @@
         <tr class="pl-total"><td colspan="3">Estimated upgrade value</td><td class="n">$7,249.78</td></tr>
       </tbody></table></div>
       <p class="sub" style="margin:14px 0 0">The three recorded premiums total $7,249.78. The earlier overall estimate of $7,267.34 has an unallocated $17.56 difference. Mandapa's $1,002 is a view premium for a villa of the same size.</p>
-      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa: 22,172 posted points already included in the 215,623 balance; breakfast for two and two $100 booking credits recorded. Checkout folio: IDR 30,568,624 paid, after IDR 3,281,000 in stay credits; includes spa, dining, airport transfers, photography and a spa tip. This replaces the old $1,500 incidental estimate as the cash-spend record. Its final qualifying portion is unconfirmed. Phulay Bay's $100 credit remains unverified.</p>
+      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the new 270,878 balance. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
       <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
     </div>
 
@@ -291,7 +291,7 @@
       <div class="lp-row"><span>Qualifying Spend</span><span class="r" id="amb-s-lab"></span></div>
       <div class="lp"><div class="f" id="amb-s-f" style="background:var(--green)"></div><div class="p" id="amb-s-p"></div></div>
       <div class="qual-ctl"><span>Qualifying spend to date (actual)</span><span>$<input id="amb-qual" type="number" min="0" step="100"></span></div>
-      <p class="sub">Projected spend uses the confirmed pre-tax room rates of selected December bookings. It assumes you personally stay and pay; Sandbourne includes three rooms with matching dates but only three elite nights. Mandapa's remaining prepaid room rate and checkout charges are excluded until eligibility and posting are reconciled. The old $1,500-per-Reserve estimate is no longer added. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
+      <p class="sub">Projected spend starts with the December 1 account total of $22,501 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. The +5-night Choice Benefit remains an optional projection until selection/posting is verified. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
       <div id="amb-breakdown"></div>
       <div id="amb-verdict"></div>
     </div>
@@ -303,7 +303,7 @@
       <div class="stat gold">
         <div class="l">Total Points</div>
         <div class="v"><input id="pts-balance" class="bal-input" type="number" min="0" step="1000" placeholder="0"></div>
-        <div class="s">November 29 snapshot; also shown in November 30 confirmation — editable</div>
+        <div class="s">December 1 account screenshot — editable</div>
       </div>
       <div class="stat green">
         <div class="l">Posted stay points</div>
@@ -917,8 +917,28 @@ if(localStorage.getItem('bonvoy_mig_exclude_sandbourne_20261130')!=='1'){
   save();
   localStorage.setItem('bonvoy_mig_exclude_sandbourne_20261130','1');
 }
+// Replace pending Mandapa projections with the screenshot's actual account totals.
+if(localStorage.getItem('bonvoy_mig_account_20261201')!=='1'){
+  const posted={id:'mandapa_final',status:'completed',label:'Mandapa · remaining Nov 28–30 nights now posted',nights:2,spend:3158,actualPoints:55255,card:'none',tier:'Titanium',editable:true,postingPending:false,projectEarnings:false,
+    note:'December 1 screenshot shows 55,255 Mandapa points. Account change since the prior snapshot: +2 nights and +$3,158 qualifying spend. All are included in the latest totals; no extra room or folio estimate is projected.'};
+  const old=SECURED.find(e=>e.id===posted.id);
+  if(old) Object.assign(old,posted); else SECURED.push(posted);
+  const first=SECURED.find(e=>e.id==='mandapa_posted');
+  if(first) first.note='Earlier Mandapa posting: one night, approximately $1,210 qualifying spend and 22,172 points. Already included in the account balance; the latest posting is recorded separately.';
+  TRIPS=TRIPS.filter(t=>!['mandapa_remaining','mandapa_folio_incidentals','b4'].includes(t.id));
+  const sandbourne=TRIPS.find(t=>t.id==='santafe_thek');
+  if(sandbourne) sandbourne.on=false;
+  POSTED_NIGHTS=85;
+  localStorage.setItem('bonvoy_posted_nights_v1',String(POSTED_NIGHTS));
+  QUAL=22501;
+  PTS.balance=270878;
+  PTS.tier='Titanium';
+  save();saveSecured();saveQual();savePts();
+  localStorage.setItem('bonvoy_mig_account_20261201','1');
+}
 save(); saveSecured();
 render();
 </script>
 </body>
 </html>
+
