@@ -291,7 +291,7 @@
       <div class="lp-row"><span>Qualifying Spend</span><span class="r" id="amb-s-lab"></span></div>
       <div class="lp"><div class="f" id="amb-s-f" style="background:var(--green)"></div><div class="p" id="amb-s-p"></div></div>
       <div class="qual-ctl"><span>Qualifying spend to date (actual)</span><span>$<input id="amb-qual" type="number" min="0" step="100"></span></div>
-      <p class="sub">Projected spend starts with the December 1 account total of $22,501 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. The +5-night Choice Benefit remains an optional projection until selection/posting is verified. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
+      <p class="sub">Projected spend starts with the December 1 account total of $22,501 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. The +5-night Choice Benefit selection is confirmed December 4 and included in the projection; account posting is not yet verified. Charlotte is completed with credit pending. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
       <div id="amb-breakdown"></div>
       <div id="amb-verdict"></div>
     </div>
@@ -559,7 +559,7 @@ function render(){
     {l:'Current Nights', v:c.current, s:statusFor(c.current), cls:'gold'},
     {l:'Projected Nights', v:c.projected, s:c.projected>=100?(c.projectedSpend>=AMB_SPEND?'Ambassador projected':'100 nights; spend still needed'):statusFor(c.projected), cls:'gold'},
     {l:'To Titanium (75)', v:Math.max(0,75-c.current), s:c.current>=75?'reached':'nights to go', cls:'blue'},
-    {l:'To Ambassador (100)', v:Math.max(0,100-c.projected), s:c.projected>=100?'reached':'nights to go', cls:'', expand:true},
+    {l:'To Ambassador (100)', v:Math.max(0,100-c.projected), s:c.projected>=100?'reached':`${100-c.projected===1?'night':'nights'} to go`, cls:'', expand:true},
   ].map(x=>`<div class="stat ${x.cls} ${x.expand?'expandable':''}" ${x.expand?'data-expand="ambassador"':''}>
       <div class="l">${x.l}</div><div class="v">${x.v}</div><div class="s">${x.s}</div>
       ${x.expand?'<button class="tile-expand" data-expand="ambassador" title="Open Ambassador tracker">Ambassador&nbsp;⤢</button>':''}</div>`).join('');
@@ -646,7 +646,7 @@ function renderAmbassador(c){
   const nightsOk=c.projected>=100, spendOk=c.projectedSpend>=AMB_SPEND;
   let v;
   if(nightsOk&&spendOk) v={cls:'good',ic:'👑',t:'On track for Ambassador',d:'Projected to clear both 100 nights and the spend requirement.'};
-  else v={cls:'warn',ic:'⏳',t:'Not yet projected for Ambassador',d:`Need ${Math.max(0,100-c.projected)} more nights and ${money(Math.max(0,AMB_SPEND-c.projectedSpend))} more qualifying spend. Toggle on more trips to model a path.`};
+  else v={cls:'warn',ic:'⏳',t:'Not yet projected for Ambassador',d:`Need ${Math.max(0,100-c.projected)} more ${100-c.projected===1?'night':'nights'} and ${money(Math.max(0,AMB_SPEND-c.projectedSpend))} more qualifying spend. Toggle on more trips to model a path.`};
   $('#amb-verdict').innerHTML=`<div class="verdict ${v.cls}" style="margin-top:18px"><div class="ic">${v.ic}</div><div><div class="t">${v.t}</div><div class="d">${v.d}</div></div></div>`;
 }
 
