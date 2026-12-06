@@ -236,7 +236,7 @@
     <button data-tab="upgrades">Upgrades</button>
   </nav>
 
-  <p class="sub">Updated December 5, 2026 · Titanium Elite. <b>93 posted nights</b>, including Charlotte’s three nights and the +5-night Choice Benefit, confirmed by you. Latest totals confirmed by you: <b>$22,967 qualifying spend · 279,540 points</b>. Sandbourne remains excluded from the projection.</p>
+  <p class="sub">Updated December 5, 2026 · Titanium Elite. <b>93 posted nights</b>, including Charlotte’s three nights and the +5-night Choice Benefit, confirmed by you. Totals verified in Bonvoy December 5: <b>$22,967 qualifying spend · 279,540 points</b>. Sandbourne remains excluded from the projection.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
@@ -306,6 +306,7 @@
     <div class="card">
       <h2>Other bookings reviewed</h2>
       <p class="sub">These records establish the booked categories. Tentative recollections are identified below; no upgrade value is added for these stays until the received category and a useful price comparison are verified. Review completed December 5, 2026.</p>
+      <p class="sub">Bonvoy account activity was checked for the last 12 months, including all 22 hotel-stay entries and adjustments. It confirms dates, nights, and points but does not list received room categories. My Trips offers upcoming/cancelled reservations; the lookup calendar does not allow these older check-in dates. Siari’s beachfront room is confirmed by you, while Punta Mita’s Junior Suite and Las Colinas’s villa remain tentative.</p>
       <div style="overflow-x:auto"><table id="upgrade-review"><thead><tr><th>Stay</th><th>Booked room</th><th>What the stay records establish</th><th>Valuation</th></tr></thead><tbody>
         <tr><td>Half Moon Bay · Mar 21–23</td><td>Guest House Deluxe, Golf View for Mar 21–22</td><td>Suite requested. The available second-night folio does not identify a received category.</td><td>Needs received room type</td></tr>
         <tr><td>Las Colinas · May 20–21</td><td>Tower Deluxe King, Balcony</td><td>You tentatively recall a villa; the folio does not identify its category.</td><td>Villa type pending</td></tr>
@@ -324,7 +325,7 @@
       <p class="sub">Use the difference between comparable booked and received room rates, multiplied only by the nights upgraded. Match dates, currency, occupancy, cancellation terms, meals, taxes, and fees where possible. Adjacent-date benchmarks and room-category inferences are labeled. A suite already purchased, an upgrade request, or a paid upgrade offer alone is not evidence of a complimentary upgrade.</p>
     </div>
     <div class="card"><h2>Thailand &amp; Bali · trip notes</h2>
-      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the December 1 balance of 270,878. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
+      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 32,788 posted points across the two bookings. Mandapa's latest posting adds 55,255 points, already included in the December 1 balance of 270,878. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay earned 48,679 posted points; its $100 booking credit remains unreconciled.</p>
       <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
     </div>
   </section>
@@ -352,7 +353,7 @@
       <div class="stat gold">
         <div class="l">Total Points</div>
         <div class="v"><input id="pts-balance" class="bal-input" type="number" min="0" step="1000" placeholder="0"></div>
-        <div class="s">December 5 totals confirmed by you — editable</div>
+        <div class="s">December 5 Bonvoy account totals — editable</div>
       </div>
       <div class="stat green">
         <div class="l">Posted stay points</div>
@@ -1027,6 +1028,24 @@ if(localStorage.getItem('bonvoy_mig_remove_santafe_alternate_20261205')!=='1'){
   if(currentSantaFe) currentSantaFe.note='Current booking: Cozy Artist Studio, 1 Queen, two adults. $1,005 room rate; $1,297.27 total with resort fee and tax. Free cancellation through December 23, 11:59 p.m. hotel time. Older alternate tracker option removed at your request; this does not cancel a hotel reservation.';
   save();
   localStorage.setItem('bonvoy_mig_remove_santafe_alternate_20261205','1');
+}
+// Verify historical stay earnings against Bonvoy account activity, December 5.
+// Account balances already include these points; this only fills the stay ledger.
+if(localStorage.getItem('bonvoy_mig_activity_verified_20261205')!=='1'){
+  const verified=[
+    {id:'charlotte_dec',points:8662,note:'Bonvoy activity verified December 5: three nights and 8,662 hotel points (4,664 base + 3,498 elite + 500 extra), already in the 279,540 balance. Final folio room charges $452.91; total paid $541.06. Account qualifying spend is $22,967. No additional earnings are forecast.'},
+    {id:'fairfield_lax',points:2444,note:'Bonvoy activity verified December 5: one night and 2,444 points (1,296 base + 648 elite + 500 extra). Already included in current account totals.'},
+    {id:'miami_oct',points:1468,note:'Bonvoy activity verified December 5: one night and 1,468 points (645 base + 323 elite + 500 extra). Paid stay replaced refunded points booking. Already included in current totals.'},
+    {id:'b2',points:10036,note:'Bonvoy activity verified December 5: two nights and 10,036 hotel points, plus a separate 5,000-point bonus. All are already in current balance. No suite upgrade is confirmed.'},
+    {id:'b3',points:48679,note:'Bonvoy activity verified December 5: two nights and 48,679 hotel points (27,245 base + 20,434 elite + 1,000 extra), already in current totals. Sea-view villa upgrade is recorded on the Upgrades tab.'},
+    {id:'b5',points:32788,note:'Bonvoy activity verified December 5: 8,487 points for Nov 24–25 and 24,301 points for Nov 25–27, totaling 32,788 across three nights. Both postings are already in current balance. Marigold Suite for final two nights.'}
+  ];
+  for(const item of verified){
+    const stay=SECURED.find(e=>e.id===item.id);
+    if(stay) Object.assign(stay,{actualPoints:item.points,note:item.note,postingPending:false,projectEarnings:false});
+  }
+  saveSecured();
+  localStorage.setItem('bonvoy_mig_activity_verified_20261205','1');
 }
 save(); saveSecured();
 render();
