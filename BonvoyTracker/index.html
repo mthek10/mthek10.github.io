@@ -43,7 +43,7 @@
   header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px;}
   header p{margin:1px 0 0;font-size:12px;color:var(--muted);}
 
-  nav.tabs{display:flex;gap:5px;background:#efeade;border:1px solid var(--line);
+  nav.tabs{display:flex;flex-wrap:wrap;max-width:100%;gap:5px;background:#efeade;border:1px solid var(--line);
     padding:5px;border-radius:13px;width:fit-content;margin-bottom:22px;}
   nav.tabs button{background:transparent;border:none;color:var(--muted);padding:8px 18px;border-radius:9px;
     font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;}
@@ -75,6 +75,9 @@
   .tile-expand{margin-top:12px;align-self:flex-start;background:var(--gold-soft);border:1px solid #ecdcb3;color:var(--gold);
     font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.15s;letter-spacing:.2px;}
   .tile-expand:hover{background:linear-gradient(150deg,var(--gold-2),var(--gold));color:#fff;border-color:transparent;}
+
+  #view-upgrades .stat{min-width:220px;}
+  #view-upgrades table{min-width:720px;}
 
   /* projection bar */
   .track-wrap{margin:30px 4px 8px;}
@@ -230,6 +233,7 @@
     <button data-tab="projection" class="active">Status Tracker</button>
     <button data-tab="ambassador">Ambassador</button>
     <button data-tab="points">Points</button>
+    <button data-tab="upgrades">Upgrades</button>
   </nav>
 
   <p class="sub">Updated December 5, 2026 · Titanium Elite. <b>93 posted nights</b>, including Charlotte’s three nights and the +5-night Choice Benefit, confirmed by you. Latest totals confirmed by you: <b>$22,967 qualifying spend · 279,540 points</b>. Sandbourne remains excluded from the projection.</p>
@@ -237,20 +241,6 @@
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
     <div class="card"><h2>Past stays</h2><p class="sub">93 posted nights: the prior 85-night total plus three Charlotte nights and the +5-night Choice Benefit, confirmed by you December 5. These eight nights are included in current nights and are no longer projected again.</p><div id="past-stays"></div></div>
-
-    <div class="card">
-      <h2>Thailand &amp; Bali · completed November 30</h2>
-      <p class="sub">Upgrades from our trip updates. Values below are earlier research estimates of room premiums, not cash refunds or qualifying spend.</p>
-      <div style="overflow-x:auto"><table><thead><tr><th>Stay</th><th>Booked → received</th><th class="n">Nights</th><th class="n">Est. premium</th></tr></thead><tbody>
-        <tr><td>Phulay Bay</td><td>Reserve Pavilion → Reserve Villa Sea View with pool</td><td class="n">2</td><td class="n">$3,282.80</td></tr>
-        <tr><td>Ritz-Carlton Bangkok</td><td>Deluxe King Balcony → Marigold Suite (final two nights); balcony room first night</td><td class="n">2</td><td class="n">$2,964.98</td></tr>
-        <tr><td>Mandapa</td><td>Ubud View Pool Villa → Riverfront Pool Villa, about 430 m²</td><td class="n">3</td><td class="n">$1,002.00</td></tr>
-        <tr class="pl-total"><td colspan="3">Estimated upgrade value</td><td class="n">$7,249.78</td></tr>
-      </tbody></table></div>
-      <p class="sub" style="margin:14px 0 0">The three recorded premiums total $7,249.78. The earlier overall estimate of $7,267.34 has an unallocated $17.56 difference. Mandapa's $1,002 is a view premium for a villa of the same size.</p>
-      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the December 1 balance of 270,878. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
-      <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
-    </div>
 
     <div class="card">
       <div class="head-row">
@@ -280,6 +270,65 @@
     </div>
   </section>
 
+  <!-- UPGRADES -->
+  <section class="view" id="view-upgrades">
+    <div class="stats">
+      <div class="stat gold"><div class="l">Previously recorded</div><div class="v sm">$7,249.78</div><div class="s">three Thailand &amp; Bali upgrades</div></div>
+      <div class="stat blue"><div class="l">Siari comparison estimate</div><div class="v sm">$2,730–$3,990</div><div class="s">three nights · category range</div></div>
+      <div class="stat green"><div class="l">Including inferred Austin</div><div class="v sm">$10,746.58–$12,006.58</div><div class="s">includes $766.80 suite-retention estimate</div></div>
+    </div>
+    <div class="card">
+      <h2>Room upgrades &amp; estimated value</h2>
+      <p class="sub">Recorded room upgrades, your newly recalled Siari upgrade, and one inference from the booking review. Values estimate room premiums; they do not change qualifying spend, points, or money paid.</p>
+      <div style="overflow-x:auto"><table id="upgrade-table"><thead><tr><th>Stay</th><th>Booked → received</th><th>Evidence</th><th class="n">Nights</th><th class="n">Est. / night</th><th class="n">Est. value</th></tr></thead><tbody>
+        <tr><td>Phulay Bay<br><span class="sub">Nov 22–24</span></td><td>Reserve Pavilion → Reserve Villa Sea View with pool</td><td>Recorded in prior trip updates</td><td class="n">2</td><td class="n">$1,641.40</td><td class="n">$3,282.80</td></tr>
+        <tr><td>Ritz-Carlton Bangkok<br><span class="sub">Nov 25–27</span></td><td>Deluxe King Balcony → Marigold Suite for the final two nights</td><td>Recorded in prior trip updates</td><td class="n">2</td><td class="n">$1,482.49</td><td class="n">$2,964.98</td></tr>
+        <tr><td>Mandapa<br><span class="sub">Nov 27–30</span></td><td>Ubud View Pool Villa → Riverfront Pool Villa, about 430 m²</td><td>Recorded in prior trip updates; same-size villa, better view</td><td class="n">3</td><td class="n">$334.00</td><td class="n">$1,002.00</td></tr>
+        <tr><td>Siari<br><span class="sub">Sep 14–17</span></td><td>Ocean View Terrace King → Beachfront room; terrace/pool variant unverified</td><td>Beachfront room confirmed by you; value uses future comparison rates</td><td class="n">3</td><td class="n">$910–$1,330</td><td class="n">$2,730–$3,990</td></tr>
+        <tr><td>Renaissance Austin Downtown<br><span class="sub">May 25–27</span></td><td>Corner King → inferred continuation in Presidential Suite</td><td><span class="chip c-planned">Inferred</span><br>Same room as the prior paid suite night; see calculation below</td><td class="n">2</td><td class="n">$383.40</td><td class="n">$766.80</td></tr>
+        <tr class="pl-total"><td colspan="5">Estimated value including Siari range and inferred Austin stay</td><td class="n">$10,746.58–$12,006.58</td></tr>
+      </tbody></table></div>
+      <p class="sub" style="margin:14px 0 0">The three prior estimates remain $7,249.78. Their original comparison-rate snapshots are not stored here. The earlier $7,267.34 figure had an unallocated $17.56 difference, which is excluded.</p>
+    </div>
+    <div class="card">
+      <h2>Siari · beachfront room</h2>
+      <p class="sub">You confirmed a beachfront room for the three-night September stay. The original booking was Ocean View Terrace King. Exact beachfront category is still being checked.</p>
+      <div class="bd"><div class="bd-h">Comparison rates · Jan 4–7, 2027 · two guests · one room</div><div class="bd-row"><span>Ocean View Terrace King</span><span>$1,253 / night</span></div><div class="bd-row"><span>Beachfront Terrace King</span><span>$2,163 / night</span></div><div class="bd-row"><span>Beachfront Terrace Two Queen</span><span>$2,303 / night</span></div><div class="bd-row"><span>Beachfront Pool Junior Suite variants</span><span>$2,443–$2,583 / night</span></div><div class="bd-row total"><span>Premium × three upgraded nights</span><span>$2,730–$3,990</span></div></div>
+      <p class="sub" style="margin:14px 0 0">Live <a href="https://www.skylark.com/destinations/north-america/mexico/riviera-nayarit-puerto-vallarta-tamarindo/hotels/siari-riviera-nayarit-a-ritz-carlton-reserve?hotel_code=0009732&amp;check_in=2027-01-04&amp;check_out=2027-01-07&amp;room_count=1&amp;guest_count=2" target="_blank" rel="noopener">Skylark comparison</a> observed December 5, 2026; USD nightly rates with benefits and non-refundable terms. These are future-date comparison rates, not reconstructed September prices. Tax treatment was not itemized on the rate list. The low end assumes Beachfront Terrace King; the high end allows the displayed pool-suite variants. Larger suites and villas are excluded.</p>
+    </div>
+    <div class="card">
+      <h2>New finding · Austin suite retention</h2>
+      <p class="sub">The May 24 booking explicitly purchased a Presidential Suite at $567 before tax. Its checkout folio identifies room 1600. The next reservation booked a Corner King, and its folio charges room 1600 on May 25 and 26 at $183.60 per night, then room 1518 on May 27.</p>
+      <div class="bd"><div class="bd-h">Estimated two-night premium</div><div class="bd-row"><span>Prior-night paid Presidential Suite rate</span><span>$567.00 / night</span></div><div class="bd-row"><span>Booked Corner King rate on May 25 &amp; 26</span><span>−$183.60 / night</span></div><div class="bd-row total"><span>($567.00 − $183.60) × 2 nights</span><span>$766.80</span></div></div>
+      <p class="sub" style="margin:14px 0 0">Suite retention is inferred from matching room references, rather than an explicit upgrade confirmation. The $567 rate is an adjacent-night benchmark, not a same-date suite quote. The paid May 24 suite night and May 27 room move are excluded from upgrade value.</p>
+      <details style="margin-top:14px"><summary>Evidence reviewed</summary><p class="sub">May 22 booking confirmations for the May 24–25 Presidential Suite and May 25–28 Corner King; May 29 folio for the first night; May 28 folio for the following three nights. Private folios remain in your email.</p></details>
+    </div>
+    <div class="card">
+      <h2>Other bookings reviewed</h2>
+      <p class="sub">These records establish the booked categories. Tentative recollections are identified below; no upgrade value is added for these stays until the received category and a useful price comparison are verified. Review completed December 5, 2026.</p>
+      <div style="overflow-x:auto"><table id="upgrade-review"><thead><tr><th>Stay</th><th>Booked room</th><th>What the stay records establish</th><th>Valuation</th></tr></thead><tbody>
+        <tr><td>Half Moon Bay · Mar 21–23</td><td>Guest House Deluxe, Golf View for Mar 21–22</td><td>Suite requested. The available second-night folio does not identify a received category.</td><td>Needs received room type</td></tr>
+        <tr><td>Las Colinas · May 20–21</td><td>Tower Deluxe King, Balcony</td><td>You tentatively recall a villa; the folio does not identify its category.</td><td>Villa type pending</td></tr>
+        <tr><td>Renaissance Dallas · May 23–24</td><td>Guest room, 1 King</td><td>Booking found; no named received upgrade found.</td><td>Unverified</td></tr>
+        <tr><td>Courtyard NYC · May 31–Jun 7</td><td>One Bed City View, King or Queen</td><td>Checkout room-type code GENR does not identify an upgraded category.</td><td>Unverified</td></tr>
+        <tr><td>Vespera · Sep 5–7</td><td>Classic King</td><td>Checkout folio gives a room number without a category.</td><td>Needs received room type</td></tr>
+        <tr><td>St. Regis Punta Mita · Sep 12–14</td><td>Casita King, Garden view</td><td>You tentatively recall a Junior Suite; garden/ocean view and exact room name need verification.</td><td>Junior Suite pending</td></tr>
+        <tr><td>Ritz-Carlton Mexico City · Sep 17–20</td><td>Corner Deluxe, 2 Queen, City view</td><td>Suite requested; no received suite confirmation found in correspondence or folio.</td><td>Unverified</td></tr>
+        <tr><td>Belmont · Oct 13–15; Miami · Oct 22–23</td><td>Suite, 2 Queen, Trundle Sofa; Studio, 2 Queen</td><td>These room types were already booked. No additional upgraded category found.</td><td>No added value</td></tr>
+        <tr><td>Fairfield LAX · Nov 18–19; Charlotte · Dec 1–4</td><td>2 Queen; Suite, 2 Queen, Sofa bed</td><td>Booking categories verified. No additional upgraded category found.</td><td>No added value</td></tr>
+        <tr><td>Chiang Mai · Nov 20–22</td><td>Original booked category</td><td>Hotel warned suites might be unavailable; 5,000-point compensation was subsequently confirmed.</td><td>Points tracked separately</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>How values are estimated</h2>
+      <p class="sub">Use the difference between comparable booked and received room rates, multiplied only by the nights upgraded. Match dates, currency, occupancy, cancellation terms, meals, taxes, and fees where possible. Adjacent-date benchmarks and room-category inferences are labeled. A suite already purchased, an upgrade request, or a paid upgrade offer alone is not evidence of a complimentary upgrade.</p>
+    </div>
+    <div class="card"><h2>Thailand &amp; Bali · trip notes</h2>
+      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the December 1 balance of 270,878. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
+      <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
+    </div>
+  </section>
+
   <!-- AMBASSADOR -->
   <section class="view" id="view-ambassador">
     <button class="back-btn" id="amb-back">‹ Back to Status Tracker</button>
@@ -303,7 +352,7 @@
       <div class="stat gold">
         <div class="l">Total Points</div>
         <div class="v"><input id="pts-balance" class="bal-input" type="number" min="0" step="1000" placeholder="0"></div>
-        <div class="s">December 1 account screenshot — editable</div>
+        <div class="s">December 5 totals confirmed by you — editable</div>
       </div>
       <div class="stat green">
         <div class="l">Posted stay points</div>
