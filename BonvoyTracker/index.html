@@ -232,11 +232,11 @@
     <button data-tab="points">Points</button>
   </nav>
 
-  <p class="sub">Updated December 5, 2026 · Titanium Elite. Latest verified account screenshot (December 1): <b>85 posted nights · $22,501 qualifying spend · 270,878 points</b>. The confirmed +5-night Choice Benefit and completed Charlotte stay are included as posting pending. Sandbourne remains excluded from the projection.</p>
+  <p class="sub">Updated December 5, 2026 · Titanium Elite. <b>93 posted nights</b>, including Charlotte’s three nights and the +5-night Choice Benefit, confirmed by you. Latest totals confirmed by you: <b>$22,967 qualifying spend · 279,540 points</b>. Sandbourne remains excluded from the projection.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
-    <div class="card"><h2>Past stays</h2><p class="sub">85 nights is the latest verified posted account total (December 1). Charlotte’s three completed nights and the confirmed +5-night Choice Benefit remain separate pending credits until a newer account snapshot verifies posting.</p><div id="past-stays"></div></div>
+    <div class="card"><h2>Past stays</h2><p class="sub">93 posted nights: the prior 85-night total plus three Charlotte nights and the +5-night Choice Benefit, confirmed by you December 5. These eight nights are included in current nights and are no longer projected again.</p><div id="past-stays"></div></div>
 
     <div class="card">
       <h2>Thailand &amp; Bali · completed November 30</h2>
@@ -248,7 +248,7 @@
         <tr class="pl-total"><td colspan="3">Estimated upgrade value</td><td class="n">$7,249.78</td></tr>
       </tbody></table></div>
       <p class="sub" style="margin:14px 0 0">The three recorded premiums total $7,249.78. The earlier overall estimate of $7,267.34 has an unallocated $17.56 difference. Mandapa's $1,002 is a view premium for a villa of the same size.</p>
-      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the new 270,878 balance. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
+      <p class="sub" style="margin:12px 0 0">Chiang Mai: 5,000-point bonus confirmed November 22. Bangkok: 24,301 posted points. Mandapa's latest posting adds 55,255 points, already included in the December 1 balance of 270,878. The account increased by two nights and $3,158 qualifying spend since the prior snapshot. The first Mandapa posting was already included; no room or folio estimate is added again. Breakfast for two and two $100 booking credits recorded. Phulay Bay's $100 credit remains unverified.</p>
       <p class="sub" style="margin:12px 0 0">Titanium achieved during the trip. United Premier Silver confirmed November 20; Emirates Skywards link confirmed November 22.</p>
     </div>
 
@@ -291,7 +291,7 @@
       <div class="lp-row"><span>Qualifying Spend</span><span class="r" id="amb-s-lab"></span></div>
       <div class="lp"><div class="f" id="amb-s-f" style="background:var(--green)"></div><div class="p" id="amb-s-p"></div></div>
       <div class="qual-ctl"><span>Qualifying spend to date (actual)</span><span>$<input id="amb-qual" type="number" min="0" step="100"></span></div>
-      <p class="sub">Projected spend starts with the December 1 account total of $22,501 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. The +5-night Choice Benefit selection is confirmed December 4 and included in the projection; account posting is not yet verified. Charlotte is completed with credit pending. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
+      <p class="sub">Projected spend starts with your December 5 account total of $22,967 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. Charlotte’s three nights and the +5-night Choice Benefit are confirmed posted and included in current nights. Charlotte’s credit is included in the updated account totals; its room charges and points are not added again. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
       <div id="amb-breakdown"></div>
       <div id="amb-verdict"></div>
     </div>
@@ -948,6 +948,28 @@ if(localStorage.getItem('bonvoy_mig_evidence_20261205')!=='1'){
   else if(!SECURED.some(e=>e.id==='charlotte_dec')) TRIPS.push({...completedCharlotte,on:true,card:'none'});
   save();
   localStorage.setItem('bonvoy_mig_evidence_20261205','1');
+}
+// User confirmed Charlotte and the 75-night Choice Benefit posted December 5.
+// Reclassify the eight nights without adding them to the forecast twice.
+if(localStorage.getItem('bonvoy_mig_posted_20261205')!=='1'){
+  const charlotteTrip=TRIPS.find(t=>t.id==='charlotte_dec');
+  const charlotteStay=SECURED.find(e=>e.id==='charlotte_dec');
+  const postedCharlotte={...charlotteTrip,...charlotteStay,id:'charlotte_dec',status:'completed',label:'SpringHill Suites Charlotte Ballantyne · Dec 1–4',nights:3,spend:452.91,totalCost:541.06,tier:'Titanium',card:charlotteStay?.card||charlotteTrip?.card||'none',editable:true,postingPending:false,projectEarnings:false,
+    note:'Three elite nights confirmed posted by you December 5. Final folio: $452.91 room charges; $541.06 total paid. Updated account totals are $22,967 qualifying spend and 279,540 points, already including the posted Charlotte credit. Individual stay points are not separately verified; no additional earnings are projected.'};
+  delete postedCharlotte.on;
+  delete postedCharlotte.name;
+  if(charlotteStay) Object.assign(charlotteStay,postedCharlotte); else SECURED.push(postedCharlotte);
+  const choiceStay=SECURED.find(e=>e.id==='choice75');
+  const postedChoice={id:'choice75',status:'choice',label:'75-Night Choice Benefit (+5 ENC)',nights:5,spend:0,editable:false,postingPending:false,projectEarnings:false,note:'Five Elite Night Credits confirmed posted by you December 5.'};
+  if(choiceStay) Object.assign(choiceStay,postedChoice); else SECURED.push(postedChoice);
+  TRIPS=TRIPS.filter(t=>!['charlotte_dec','choice75'].includes(t.id));
+  POSTED_NIGHTS=Math.max(93,POSTED_NIGHTS||0);
+  localStorage.setItem('bonvoy_posted_nights_v1',String(POSTED_NIGHTS));
+  save();saveSecured();
+  QUAL=22967;
+  PTS.balance=279540;
+  saveQual();savePts();
+  localStorage.setItem('bonvoy_mig_posted_20261205','1');
 }
 save(); saveSecured();
 render();
