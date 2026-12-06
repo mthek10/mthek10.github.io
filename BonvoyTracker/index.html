@@ -888,7 +888,7 @@ if(localStorage.getItem('bonvoy_mig_reconciled_20261130')!=='1'){
     {id:'mandapa_remaining',status:'completedpending',name:'Mandapa · remaining Nov 28–30 nights',nights:2,spend:0,on:true,card:'none',tier:'Titanium',note:'Two nights likely still pending after the +1-night November 29 posting. Earlier Chase prepaid room estimate: $2,615 before tax ($3,164.15 total). Checkout folio: IDR 30,568,624 net, after two booking credits. Room and incidental qualifying amounts are not yet verified; $0 additional spend/points forecast prevents double counting. Edit only after reconciling activity and folios.'},
     {id:'charlotte_dec',status:'booked',name:'SpringHill Suites Charlotte Ballantyne · Dec 1–4',nights:3,spend:452.91,totalCost:526.51,on:true,card:'none',tier:'Titanium',note:'November 30 confirmation. Suite, 2 Queen Beds, Sofa bed; one adult. $452.91 room rate + $73.60 taxes = $526.51. Parking and breakfast included. Card earnings are excluded until the payment card is confirmed.'},
     {id:'dance',status:'booked',name:'Marriott Boston Quincy (Mom) · Dec 10–13',nights:3,spend:582.75,totalCost:650.94,on:true,card:'none',tier:'Titanium',note:'November 12 replacement: 2 Queen room, two adults. $582.75 room rate; $650.94 including taxes. Previous reservation canceled. Projection requires you to personally stay and pay; switch off if this is only for Mom. Free cancellation through December 8, 11:59 p.m. hotel time.'},
-    {id:'santafe',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe (Fish) · Dec 24–27',nights:3,spend:1005,totalCost:1297.27,on:true,card:'none',tier:'Titanium',note:'Current booking from our recent chats: Cozy Artist Studio, 1 Queen, two adults. $1,005 room rate; $1,297.27 total with resort fee and tax. Free cancellation through December 23, 11:59 p.m. hotel time. Alternate below is kept off to count this stay once.'},
+    {id:'santafe',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe (Fish) · Dec 24–27',nights:3,spend:1005,totalCost:1297.27,on:true,card:'none',tier:'Titanium',note:'Current booking from our recent chats: Cozy Artist Studio, 1 Queen, two adults. $1,005 room rate; $1,297.27 total with resort fee and tax. Free cancellation through December 23, 11:59 p.m. hotel time. The older alternate option was removed from this tracker at your request.'},
     {id:'santafe_sep23',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe · alternate Dec 24–27 booking',nights:3,spend:871,totalCost:1142.75,on:false,card:'none',tier:'Titanium',note:'Older one-adult confirmation, $871 room rate / $1,142.75 total; no cancellation found. Alternative to the current two-adult booking; enabling one disables the other.'},
     {id:'santafe_thek',status:'booked',name:'Sandbourne Santa Monica · Dec 27–30 · three rooms',nights:3,spend:2513.7,totalCost:3289.41,on:true,card:'none',tier:'Titanium',note:'November 12 replacement confirmation: three City View King rooms, two adults each. $837.90 room rate each ($2,513.70 combined); $3,289.41 all-in. Counts three elite nights, not nine. Spend/points assume you personally occupy one room and pay for all three with matching dates. Older rooms canceled; the October primary still has no cancellation found, so review for duplicates. Free cancellation for the new booking through December 25, 11:59 p.m. hotel time.'},
     {id:'choice75',status:'planned',name:'75-Night Choice Benefit · optional +5 ENC',nights:5,spend:0,on:false,card:'none',note:'Selection/posting is unverified. Your earlier plan was +5 nights; switch on to model the benefit. It is excluded from the 83 posted nights and the default projection.'}
@@ -970,6 +970,14 @@ if(localStorage.getItem('bonvoy_mig_posted_20261205')!=='1'){
   PTS.balance=279540;
   saveQual();savePts();
   localStorage.setItem('bonvoy_mig_posted_20261205','1');
+}
+// Remove only the older La Posada tracker option requested by the user.
+if(localStorage.getItem('bonvoy_mig_remove_santafe_alternate_20261205')!=='1'){
+  TRIPS=TRIPS.filter(t=>t.id!=='santafe_sep23');
+  const currentSantaFe=TRIPS.find(t=>t.id==='santafe');
+  if(currentSantaFe) currentSantaFe.note='Current booking: Cozy Artist Studio, 1 Queen, two adults. $1,005 room rate; $1,297.27 total with resort fee and tax. Free cancellation through December 23, 11:59 p.m. hotel time. Older alternate tracker option removed at your request; this does not cancel a hotel reservation.';
+  save();
+  localStorage.setItem('bonvoy_mig_remove_santafe_alternate_20261205','1');
 }
 save(); saveSecured();
 render();
