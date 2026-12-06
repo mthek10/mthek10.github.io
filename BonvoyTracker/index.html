@@ -232,11 +232,11 @@
     <button data-tab="points">Points</button>
   </nav>
 
-  <p class="sub">Updated December 1, 2026 · Titanium Elite. Latest account screenshot: <b>85 posted nights · $22,501 qualifying spend · 270,878 points</b>. Sandbourne remains excluded from the projection.</p>
+  <p class="sub">Updated December 5, 2026 · Titanium Elite. Latest verified account screenshot (December 1): <b>85 posted nights · $22,501 qualifying spend · 270,878 points</b>. The confirmed +5-night Choice Benefit and completed Charlotte stay are included as posting pending. Sandbourne remains excluded from the projection.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
-    <div class="card"><h2>Past stays</h2><p class="sub">85 nights is the authoritative account total. The latest screenshot adds two nights and shows 55,255 points earned from Mandapa. Those nights are now in history and are no longer projected again.</p><div id="past-stays"></div></div>
+    <div class="card"><h2>Past stays</h2><p class="sub">85 nights is the latest verified posted account total (December 1). Charlotte’s three completed nights and the confirmed +5-night Choice Benefit remain separate pending credits until a newer account snapshot verifies posting.</p><div id="past-stays"></div></div>
 
     <div class="card">
       <h2>Thailand &amp; Bali · completed November 30</h2>
@@ -539,7 +539,7 @@ function calc(){
   const tripSpend  = onTrips.reduce((s,t)=>s+Number(t.spend||0),0);
   const pendingSpend = SECURED.filter(e=>e.projectEarnings===true&&e.postingPending).reduce((s,e)=>s+Number(e.spend||0),0);
   const baseProjected = securedNights() + tripNights;   // before the 75-night benefit
-  const bonus75 = 0; // The unposted 75-night choice is an explicit optional trip row.
+  const bonus75 = 0; // The selected, unverified-posting 75-night benefit is an explicit pending row.
   return {
     current: securedNights(),
     baseProjected,
@@ -596,10 +596,10 @@ function renderTrips(c){
       <div class="info"><div class="nm">75-Night Choice Benefit · +5 ENC</div><div class="meta">Projection assumes you choose +5 ENC after reaching 75 nights</div></div>
       <div class="nights"><b>+5</b><span>nights</span></div>
     </div>` : '';
-  $('#trip-list').innerHTML = ['completedpending','inprogress','booked','planned'].map(group=>{ const trips=TRIPS.filter(t=>t.status===group); return trips.length?`<h3>${({completedpending:'Completed · posting pending',inprogress:'In progress',booked:'Booked stays',planned:'Planned stays'})[group]}</h3>`+trips.map(t=>`
+  $('#trip-list').innerHTML = ['completedpending','pendingcredit','inprogress','booked','planned'].map(group=>{ const trips=TRIPS.filter(t=>t.status===group); return trips.length?`<h3>${({completedpending:'Completed · posting pending',pendingcredit:'Benefit selected · posting pending',inprogress:'In progress',booked:'Booked stays',planned:'Planned stays'})[group]}</h3>`+trips.map(t=>`
     <div class="trip ${t.on?'':'off'}">
       <label class="sw"><input type="checkbox" aria-label="Include ${t.name} in projection" data-on="${t.id}" ${t.on?'checked':''}><span class="slider"></span></label>
-      <div class="info"><div class="nm">${t.name}</div><div class="meta">${t.status==='completedpending'?'Completed':t.status==='inprogress'?'In progress':t.status}${t.note?' · '+t.note:''}</div></div>
+      <div class="info"><div class="nm">${t.name}</div><div class="meta">${t.status==='completedpending'?'Completed':t.status==='inprogress'?'In progress':t.status==='pendingcredit'?'Posting pending':t.status}${t.note?' · '+t.note:''}</div></div>
       <div class="tspend"><span class="cur">$</span><input class="spend-in" type="number" min="0" step="0.01" value="${t.spend}" data-spend="${t.id}" title="Estimated spend"></div>
       <div class="nights"><b>${t.nights}</b><span>${t.nights===1?'night':'nights'}</span></div>
       <button class="trip-trash" data-del="${t.id}">✕</button>
@@ -736,7 +736,7 @@ function renderLedger(){
     (tripRows||`<tr><td colspan="5" style="color:var(--faint);padding:12px 14px;">No trips toggled on.</td></tr>`);
 }
 function row(status,label,nights,rt,spend,editId){
-  const names={completed:'Completed',completedpending:'Completed · pending',inprogress:'In progress',booked:'Booked',planned:'Planned',promo:'Promo',creditcard:'Credit Card',choice:'Choice'};
+  const names={completed:'Completed',completedpending:'Completed · pending',pendingcredit:'Benefit · pending',inprogress:'In progress',booked:'Booked',planned:'Planned',promo:'Promo',creditcard:'Credit Card',choice:'Choice'};
   const spendCell = (editId!=null)
     ? `$<input class="spend-edit lg-spend" type="number" min="0" step="0.01" value="${spend||0}" data-editid="${editId}">`
     : (spend?money(spend):'—');
@@ -935,6 +935,19 @@ if(localStorage.getItem('bonvoy_mig_account_20261201')!=='1'){
   PTS.tier='Titanium';
   save();saveSecured();saveQual();savePts();
   localStorage.setItem('bonvoy_mig_account_20261201','1');
+}
+// December 4 evidence confirms selection and checkout, not account posting.
+// Keep actual totals unchanged and count each pending credit only once.
+if(localStorage.getItem('bonvoy_mig_evidence_20261205')!=='1'){
+  const choice=TRIPS.find(t=>t.id==='choice75');
+  const selectedChoice={id:'choice75',status:'pendingcredit',name:'75-Night Choice Benefit · selected +5 ENC',nights:5,spend:0,on:true,card:'none',note:'Selection confirmed by Marriott email December 4. Five Elite Night Credits expected within 48 hours. Included in the projection; posting is not yet verified and is excluded from the 85-night account snapshot.'};
+  if(choice) Object.assign(choice,selectedChoice); else TRIPS.push(selectedChoice);
+  const charlotte=TRIPS.find(t=>t.id==='charlotte_dec');
+  const completedCharlotte={id:'charlotte_dec',status:'completedpending',name:'SpringHill Suites Charlotte Ballantyne · Dec 1–4',nights:3,spend:452.91,totalCost:541.06,tier:'Titanium',note:'Checkout confirmed by final December 4 folio: $452.91 room charges, $13.44 market beverages, $74.71 taxes; $541.06 paid on Amex. Only room charges are forecast as qualifying spend. Three nights, qualifying spend and hotel points await account verification. Payment-card product is unconfirmed; no card points forecast.'};
+  if(charlotte) Object.assign(charlotte,completedCharlotte);
+  else if(!SECURED.some(e=>e.id==='charlotte_dec')) TRIPS.push({...completedCharlotte,on:true,card:'none'});
+  save();
+  localStorage.setItem('bonvoy_mig_evidence_20261205','1');
 }
 save(); saveSecured();
 render();
