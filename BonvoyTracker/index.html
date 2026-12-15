@@ -1049,6 +1049,14 @@ if(localStorage.getItem('bonvoy_mig_activity_verified_20261205')!=='1'){
   saveSecured();
   localStorage.setItem('bonvoy_mig_activity_verified_20261205','1');
 }
+// Add the newly confirmed December award stay without exposing its location or itinerary.
+// The elite night is projected until the stay is completed and credited.
+if(localStorage.getItem('bonvoy_mig_december_award_20261215')!=='1'){
+  const award={id:'december_award_2026',status:'booked',name:'December award stay',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',note:'Confirmed award booking: 58,000 points plus $57.50 in resort fee and tax. One projected elite night if completed. No qualifying spend or points earnings assumed.'};
+  if(!TRIPS.some(t=>t.id===award.id) && !SECURED.some(t=>t.id===award.id)) TRIPS.push(award);
+  save();
+  localStorage.setItem('bonvoy_mig_december_award_20261215','1');
+}
 // December 6: user confirmed the penthouse for the entire remaining Austin booking.
 if(localStorage.getItem('bonvoy_mig_austin_penthouse_20261206')!=='1'){
   const stay=SECURED.find(e=>e.id==='s5');
