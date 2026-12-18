@@ -238,11 +238,11 @@
     <button data-tab="upgrades">Upgrades</button>
   </nav>
 
-  <p class="sub">Updated December 5, 2026 · Titanium Elite. <b>93 posted nights</b>, including Charlotte’s three nights and the +5-night Choice Benefit, confirmed by you. Totals verified in Bonvoy December 5: <b>$22,967 qualifying spend · 279,540 points</b>. Sandbourne remains excluded from the projection.</p>
+  <p class="sub">Updated December 18, 2026 · Titanium Elite. <b>96 posted nights · $23,801 qualifying spend · 237,133 points</b>, verified in your Bonvoy screenshot. The Ambassador spend requirement is met by <b>$801</b>. Four booked nights would bring you to <b>100 nights after the December 27 checkout</b>, once eligible stays are completed and credited. Sandbourne remains excluded.</p>
   <!-- PROJECTION -->
   <section class="view active" id="view-projection">
     <div class="stats" id="proj-stats"></div>
-    <div class="card"><h2>Past stays</h2><p class="sub">93 posted nights: the prior 85-night total plus three Charlotte nights and the +5-night Choice Benefit, confirmed by you December 5. These eight nights are included in current nights and are no longer projected again.</p><div id="past-stays"></div></div>
+    <div class="card"><h2>Past stays</h2><p class="sub">96 posted nights, up three from the December 5 snapshot. The three-night increase is provisionally allocated to the December 10–13 Quincy stay; the screenshot confirms the account total, not the individual stay posting. Charlotte and the +5-night Choice Benefit were already included. None of these nights or earnings is added again to the forecast.</p><div id="past-stays"></div></div>
 
     <div class="card">
       <div class="head-row">
@@ -343,7 +343,7 @@
       <div class="lp-row"><span>Qualifying Spend</span><span class="r" id="amb-s-lab"></span></div>
       <div class="lp"><div class="f" id="amb-s-f" style="background:var(--green)"></div><div class="p" id="amb-s-p"></div></div>
       <div class="qual-ctl"><span>Qualifying spend to date (actual)</span><span>$<input id="amb-qual" type="number" min="0" step="100"></span></div>
-      <p class="sub">Projected spend starts with your December 5 account total of $22,967 and adds pre-tax room rates for selected December bookings, assuming you personally stay and pay. Mandapa is included in the posted total and has no additional pending forecast. Sandbourne is excluded at your request. Charlotte’s three nights and the +5-night Choice Benefit are confirmed posted and included in current nights. Charlotte’s credit is included in the updated account totals; its room charges and points are not added again. <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
+      <p class="sub">Your December 18 account total of $23,801 already meets the $23,000 spend requirement. The default room-only forecast adds $871 for the current Santa Fe booking, for $24,672 projected qualifying spend, subject to eligibility and final hotel credit. The award stay adds one projected elite night and no assumed qualifying spend. Quincy is no longer a future stay; Mandapa, Charlotte and the +5-night Choice Benefit are already included in posted totals. Sandbourne remains excluded. <a href="https://www.marriott.com/loyalty/member-benefits/ambassador.mi" target="_blank" rel="noopener">Ambassador requirements</a> · <a href="https://www.marriott.com/loyalty/terms/default.mi" target="_blank" rel="noopener">Marriott terms</a>.</p>
       <div id="amb-breakdown"></div>
       <div id="amb-verdict"></div>
     </div>
@@ -355,7 +355,7 @@
       <div class="stat gold">
         <div class="l">Total Points</div>
         <div class="v"><input id="pts-balance" class="bal-input" type="number" min="0" step="1000" placeholder="0"></div>
-        <div class="s">December 5 Bonvoy account totals — editable</div>
+        <div class="s">December 18 Bonvoy snapshot · expires December 10, 2028 · editable</div>
       </div>
       <div class="stat green">
         <div class="l">Posted stay points</div>
@@ -371,7 +371,7 @@
 
     <div class="card">
       <div class="head-row">
-        <div><h2>Upcoming — projected balance</h2><p class="sub">Estimated Bonvoy earnings from toggled-on trips. Amex Membership Rewards and Chase Ultimate Rewards are excluded. Historical posted points are already in the current balance.</p></div>
+        <div><h2>Upcoming — projected balance</h2><p class="sub">Estimated Bonvoy earnings from toggled-on trips. Amex Membership Rewards and Chase Ultimate Rewards are excluded. The current balance is the December 18 account snapshot; historical points and the recorded 58,000-point award redemption are not added or deducted again.</p></div>
         <button class="btn" id="pts-ledger-btn">View Ledger</button>
       </div>
       <div style="overflow-x:auto"><table id="pts-table"></table></div>
@@ -591,7 +591,7 @@ function calc(){
   const tripSpend  = onTrips.reduce((s,t)=>s+Number(t.spend||0),0);
   const pendingSpend = SECURED.filter(e=>e.projectEarnings===true&&e.postingPending).reduce((s,e)=>s+Number(e.spend||0),0);
   const baseProjected = securedNights() + tripNights;   // before the 75-night benefit
-  const bonus75 = 0; // The selected, unverified-posting 75-night benefit is an explicit pending row.
+  const bonus75 = 0; // The +5-night Choice Benefit posted December 5 and is already in current nights.
   return {
     current: securedNights(),
     baseProjected,
@@ -611,7 +611,7 @@ function render(){
     {l:'Current Nights', v:c.current, s:statusFor(c.current), cls:'gold'},
     {l:'Projected Nights', v:c.projected, s:c.projected>=100?(c.projectedSpend>=AMB_SPEND?'Ambassador projected':'100 nights; spend still needed'):statusFor(c.projected), cls:'gold'},
     {l:'To Titanium (75)', v:Math.max(0,75-c.current), s:c.current>=75?'reached':'nights to go', cls:'blue'},
-    {l:'To Ambassador (100)', v:Math.max(0,100-c.projected), s:c.projected>=100?'reached':`${100-c.projected===1?'night':'nights'} to go`, cls:'', expand:true},
+    {l:'To Ambassador (100)', v:Math.max(0,100-c.current), s:c.current>=100?'night requirement met':`${100-c.current===1?'night':'nights'} still to post`, cls:'', expand:true},
   ].map(x=>`<div class="stat ${x.cls} ${x.expand?'expandable':''}" ${x.expand?'data-expand="ambassador"':''}>
       <div class="l">${x.l}</div><div class="v">${x.v}</div><div class="s">${x.s}</div>
       ${x.expand?'<button class="tile-expand" data-expand="ambassador" title="Open Ambassador tracker">Ambassador&nbsp;⤢</button>':''}</div>`).join('');
@@ -678,10 +678,10 @@ function renderAmbassador(c){
     {l:'Spend Remaining', v:money(Math.max(0,AMB_SPEND-c.projectedSpend)), s:'qualifying spend', cls:'', sm:true},
   ].map(x=>`<div class="stat ${x.cls}"><div class="l">${x.l}</div><div class="v ${x.sm?'sm':''}">${x.v}</div><div class="s">${x.s}</div></div>`).join('');
 
-  $('#amb-n-lab').textContent=`${c.projected} / 100`;
+  $('#amb-n-lab').textContent=`${c.current} posted · ${c.projected} projected / 100`;
   $('#amb-n-f').style.width=curNightPct+'%';
   $('#amb-n-p').style.left=curNightPct+'%'; $('#amb-n-p').style.width=(nightPct-curNightPct)+'%';
-  $('#amb-s-lab').textContent=`${money(c.projectedSpend)} / ${money(AMB_SPEND)}`;
+  $('#amb-s-lab').textContent=`${money(c.securedSpend)} posted / ${money(AMB_SPEND)}`;
   $('#amb-s-f').style.width=curSpendPct+'%';
   $('#amb-s-p').style.left=curSpendPct+'%'; $('#amb-s-p').style.width=(spendPct-curSpendPct)+'%';
 
@@ -697,7 +697,8 @@ function renderAmbassador(c){
 
   const nightsOk=c.projected>=100, spendOk=c.projectedSpend>=AMB_SPEND;
   let v;
-  if(nightsOk&&spendOk) v={cls:'good',ic:'👑',t:'On track for Ambassador',d:'Projected to clear both 100 nights and the spend requirement.'};
+  if(c.current>=100&&c.securedSpend>=AMB_SPEND) v={cls:'good',ic:'👑',t:'Ambassador requirements met',d:'Both posted thresholds are met. Marriott confirms the status upgrade in your account.'};
+  else if(nightsOk&&spendOk) v={cls:'good',ic:'👑',t:'On track for Ambassador',d:c.securedSpend>=AMB_SPEND?`Spend requirement met by ${money(c.securedSpend-AMB_SPEND)}. ${Math.max(0,100-c.current)} more elite ${100-c.current===1?'night needs':'nights need'} to post; qualification follows eligible stay completion and Marriott credit.`:'Projected to clear both 100 nights and the spend requirement once eligible stays are completed and credited.'};
   else v={cls:'warn',ic:'⏳',t:'Not yet projected for Ambassador',d:`Need ${Math.max(0,100-c.projected)} more ${100-c.projected===1?'night':'nights'} and ${money(Math.max(0,AMB_SPEND-c.projectedSpend))} more qualifying spend. Toggle on more trips to model a path.`};
   $('#amb-verdict').innerHTML=`<div class="verdict ${v.cls}" style="margin-top:18px"><div class="ic">${v.ic}</div><div><div class="t">${v.t}</div><div class="d">${v.d}</div></div></div>`;
 }
@@ -1063,6 +1064,41 @@ if(localStorage.getItem('bonvoy_mig_austin_penthouse_20261206')!=='1'){
   if(stay) stay.note='Penthouse upgrade for all three nights, May 25–28, confirmed by you December 6. Original lower-rate booking confirmation: Corner King. Upgrade valuation is shown separately on the Upgrades tab; no additional qualifying spend or points are added.';
   saveSecured();
   localStorage.setItem('bonvoy_mig_austin_penthouse_20261206','1');
+}
+// Reconcile the December 18 screenshots once per device. Later manual edits,
+// custom trips and historical hotel points remain intact on subsequent loads.
+if(localStorage.getItem('bonvoy_mig_account_20261218')!=='1'){
+  const quincyTrip=TRIPS.find(t=>t.id==='dance');
+  const quincyStay=SECURED.find(e=>e.id==='dance');
+  const quincy={...quincyTrip,...quincyStay,id:'dance',status:'completed',label:'Marriott Boston Quincy · Dec 10–13 (allocation inferred)',nights:3,spend:quincyStay?.spend??quincyTrip?.spend??582.75,card:quincyStay?.card||quincyTrip?.card||'none',tier:'Titanium',editable:true,postingPending:false,projectEarnings:false,
+    note:'The December 18 account screenshot confirms 96 nights, three more than December 5. Allocating the increase to this three-night past reservation is an inference; individual hotel points and final qualifying spend are not shown. The historical room-rate estimate is retained for reference only. No nights, spend or points from this stay are projected again.'};
+  delete quincy.on;
+  delete quincy.name;
+  if(quincyStay) Object.assign(quincyStay,quincy); else SECURED.push(quincy);
+  TRIPS=TRIPS.filter(t=>!['dance','santafe_sep23','choice75'].includes(t.id));
+
+  // The current Trips screenshot identifies the previously cheaper Santa Fe
+  // reservation. Its original confirmation is $871 room / $1,142.75 total.
+  // Confirmation numbers and newly supplied itinerary details stay off this public page.
+  const santaFe={id:'santafe',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe · Dec 24–27',nights:3,spend:871,totalCost:1142.75,on:true,card:'none',tier:'Titanium',
+    note:'Current booking reconfirmed in your December 18 Trips screenshot. Matching reservation confirmation: $871 room rate, $151.75 taxes and $120 resort fee; $1,142.75 total. This replaces the other booking’s $1,005 room estimate. Only the room rate is forecast as qualifying spend; final eligibility and credit remain subject to Marriott. Free cancellation through December 23, 11:59 p.m. hotel time.'};
+  const oldSantaFe=TRIPS.find(t=>t.id==='santafe');
+  if(oldSantaFe) Object.assign(oldSantaFe,santaFe); else TRIPS.push(santaFe);
+  const award={id:'december_award_2026',status:'booked',name:'December award stay',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',
+    note:'Current award booking reconfirmed in your December 18 Trips screenshot: 58,000 points plus $57.50 in resort fee and tax. One elite night remains projected until the eligible stay is completed and credited. No qualifying spend or points earnings assumed; the redemption is not deducted again from the current account balance.'};
+  const oldAward=TRIPS.find(t=>t.id===award.id);
+  if(oldAward) Object.assign(oldAward,award); else if(!SECURED.some(e=>e.id===award.id)) TRIPS.push(award);
+  const sandbourne=TRIPS.find(t=>t.id==='santafe_thek');
+  if(sandbourne){sandbourne.on=false;sandbourne.status='cancelled';sandbourne.note='December 27–30 rooms cancelled, as confirmed by you December 15. Excluded from all forecasts.';}
+
+  POSTED_NIGHTS=96;
+  QUAL=23801;
+  PTS.balance=237133;
+  PTS.tier='Titanium';
+  PTS.expiration='2028-12-10';
+  localStorage.setItem('bonvoy_posted_nights_v1',String(POSTED_NIGHTS));
+  save();saveSecured();saveQual();savePts();
+  localStorage.setItem('bonvoy_mig_account_20261218','1');
 }
 save(); saveSecured();
 render();
