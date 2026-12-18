@@ -1050,10 +1050,10 @@ if(localStorage.getItem('bonvoy_mig_activity_verified_20261205')!=='1'){
   saveSecured();
   localStorage.setItem('bonvoy_mig_activity_verified_20261205','1');
 }
-// Add the newly confirmed December award stay without exposing its location or itinerary.
+// Add the December award stay with the Newport Beach label requested by the user.
 // The elite night is projected until the stay is completed and credited.
 if(localStorage.getItem('bonvoy_mig_december_award_20261215')!=='1'){
-  const award={id:'december_award_2026',status:'booked',name:'December award stay',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',note:'Confirmed award booking: 58,000 points plus $57.50 in resort fee and tax. One projected elite night if completed. No qualifying spend or points earnings assumed.'};
+  const award={id:'december_award_2026',status:'booked',name:'VEA Newport Beach · Dec 18–19',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',note:'Confirmed award booking: 58,000 points plus $57.50 in resort fee and tax. One projected elite night if completed. No qualifying spend or points earnings assumed.'};
   if(!TRIPS.some(t=>t.id===award.id) && !SECURED.some(t=>t.id===award.id)) TRIPS.push(award);
   save();
   localStorage.setItem('bonvoy_mig_december_award_20261215','1');
@@ -1079,12 +1079,12 @@ if(localStorage.getItem('bonvoy_mig_account_20261218')!=='1'){
 
   // The current Trips screenshot identifies the previously cheaper Santa Fe
   // reservation. Its original confirmation is $871 room / $1,142.75 total.
-  // Confirmation numbers and newly supplied itinerary details stay off this public page.
+  // Confirmation numbers remain private; the Newport Beach name and dates are user-approved.
   const santaFe={id:'santafe',alternativeGroup:'santafe_dec',status:'booked',name:'La Posada de Santa Fe · Dec 24–27',nights:3,spend:871,totalCost:1142.75,on:true,card:'none',tier:'Titanium',
     note:'Current booking reconfirmed in your December 18 Trips screenshot. Matching reservation confirmation: $871 room rate, $151.75 taxes and $120 resort fee; $1,142.75 total. This replaces the other booking’s $1,005 room estimate. Only the room rate is forecast as qualifying spend; final eligibility and credit remain subject to Marriott. Free cancellation through December 23, 11:59 p.m. hotel time.'};
   const oldSantaFe=TRIPS.find(t=>t.id==='santafe');
   if(oldSantaFe) Object.assign(oldSantaFe,santaFe); else TRIPS.push(santaFe);
-  const award={id:'december_award_2026',status:'booked',name:'December award stay',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',
+  const award={id:'december_award_2026',status:'booked',name:'VEA Newport Beach · Dec 18–19',nights:1,spend:0,totalCost:57.50,redemptionPoints:58000,on:true,card:'none',tier:'Titanium',
     note:'Current award booking reconfirmed in your December 18 Trips screenshot: 58,000 points plus $57.50 in resort fee and tax. One elite night remains projected until the eligible stay is completed and credited. No qualifying spend or points earnings assumed; the redemption is not deducted again from the current account balance.'};
   const oldAward=TRIPS.find(t=>t.id===award.id);
   if(oldAward) Object.assign(oldAward,award); else if(!SECURED.some(e=>e.id===award.id)) TRIPS.push(award);
@@ -1099,6 +1099,15 @@ if(localStorage.getItem('bonvoy_mig_account_20261218')!=='1'){
   localStorage.setItem('bonvoy_posted_nights_v1',String(POSTED_NIGHTS));
   save();saveSecured();saveQual();savePts();
   localStorage.setItem('bonvoy_mig_account_20261218','1');
+}
+// Apply the requested public label to existing saved browser data as well.
+if(localStorage.getItem('bonvoy_mig_newport_label_20261218')!=='1'){
+  const award=TRIPS.find(t=>t.id==='december_award_2026');
+  if(award) award.name='VEA Newport Beach · Dec 18–19';
+  const completedAward=SECURED.find(e=>e.id==='december_award_2026');
+  if(completedAward) completedAward.label='VEA Newport Beach · Dec 18–19';
+  save();saveSecured();
+  localStorage.setItem('bonvoy_mig_newport_label_20261218','1');
 }
 save(); saveSecured();
 render();
